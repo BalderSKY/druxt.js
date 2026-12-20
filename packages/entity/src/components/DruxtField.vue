@@ -372,9 +372,10 @@ export default {
           // Link: View.
           if (this.isLink && schemaType === 'view') {
             if (!(item || {}).uri) return
+            const to = (item.resolvable_uri || item.uri).replace('internal:', '')
             return /^(?:[a-z]+:)?\/\//i.test(item.uri)
               ? h('a', { attrs, domProps: { href: item.uri, target: '_blank' } }, [item.title])
-              : h('NuxtLink', { attrs, props: { to: item.uri.replace('internal:', '') } }, [item.title])
+              : h('NuxtLink', { attrs, props: { to } }, [item.title])
           }
 
           // Text: Form.

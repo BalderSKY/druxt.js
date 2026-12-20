@@ -61,4 +61,16 @@ describe('Component - DruxtFieldLink', () => {
     expect(wrapper.vm.links[0].props).toHaveProperty('to')
     expect(wrapper.vm.links[0].props.to).toBe('/path')
   })
+
+  test('internal: with resolvable URI', () => {
+    const wrapper = mountComponent({
+      title: 'internal',
+      uri: 'internal:/about-umami',
+      resolvable_uri: '/spanish/about-umami'
+    })
+
+    expect(wrapper.vm.links.length).toBe(1)
+    expect(wrapper.vm.links[0].component).toBe('nuxt-link')
+    expect(wrapper.vm.links[0].props.to).toBe('/spanish/about-umami')
+  })
 })

@@ -86,9 +86,10 @@ export default {
         // Use <nuxt-link> for relative links.
         else {
           links[key].component = 'nuxt-link'
+          // Prefer Drupal's resolved path, which includes the language prefix and alias.
           // Remove 'internal:' prefix.
           // @see - https://www.drupal.org/project/drupal/issues/3066751
-          links[key].props.to = link.uri.replace(/^internal:/, '')
+          links[key].props.to = (link.resolvable_uri || link.uri).replace(/^internal:/, '')
         }
       }
 

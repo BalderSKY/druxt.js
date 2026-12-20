@@ -452,6 +452,37 @@ describe('DruxtField', () => {
     expect(wrapper.html()).toMatchSnapshot()
   })
 
+  test('link - view: uses the resolvable URI for internal links', async () => {
+    localVue.component('NuxtLink', {
+      props: ['to'],
+      render(h) {
+        return h('a', { attrs: { href: this.to } }, this.$slots.default)
+      },
+    })
+    const mockPage = await getMockResource('node--page')
+    const wrapper = await mountComponent({
+      entity: mockPage.data,
+      field: 'field_link',
+      schema: {
+        config: { schemaType: 'view' },
+        fields: [{
+          id: 'field_link',
+          settings: { display: {} },
+          type: 'link',
+        }],
+      },
+      data: { field_link: {
+        title: 'About Umami',
+        uri: 'internal:/about-umami',
+        resolvable_uri: '/spanish/about-umami',
+      }},
+    })
+    await wrapper.vm.$options.fetch.call(wrapper.vm)
+
+    expect(wrapper.vm.isLink).toBe(true)
+    expect(wrapper.find('a').attributes('href')).toBe('/spanish/about-umami')
+  })
+
   test('text - form', async () => {
     const mockPage = await getMockResource('node--page')
     const wrapper = await mountComponent({
